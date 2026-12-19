@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>PrimalCore – A Level-Based Horror Game</title>
-<meta name="claude:search" content="Official website of PrimalCore, a level-based horror game with story, GTAG-style movement and cosmetics. Shows a countdown to the closed alpha, a roadmap, a locked download page with an open beta countdown, a Discord link and an imprint. Dark, ember-orange horror look.">
+<meta name="claude:search" content="Official website of PrimalCore, a level-based horror game with story, GTAG-style movement and cosmetics. Shows a countdown to the closed alpha, a roadmap, an embedded itch.io page, a download page with the itch.io page and an open beta countdown, a Discord link and an imprint. Dark, ember-orange horror look.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +54,10 @@ h2::after{content:"";display:block;width:56px;height:3px;background:var(--acc);m
 .step h3{font-size:28px;margin:2px 0}
 .step p{margin:0;color:var(--mute)}
 .pill{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--acc2);color:#fff;margin-left:8px;vertical-align:middle}
+.itch{text-align:center}
+.itch h2::after{margin-left:auto;margin-right:auto}
+.itch iframe{display:block;margin:0 auto;max-width:100%;border:0}
+.itch-frame{display:block;margin:0 auto;max-width:100%;border:0}
 .cta{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:900px;margin:0 auto 70px;padding:50px 5vw}
 .view{display:none;text-align:center;min-height:70vh}
 .view.on{display:block}
@@ -72,6 +76,7 @@ address{font-style:normal;line-height:1.8}
     <a href="#home">Home</a>
     <a href="#features" data-scroll>Features</a>
     <a href="#roadmap" data-scroll>Roadmap</a>
+    <a href="#itch" data-scroll>itch.io</a>
     <a href="https://discord.gg/bpVm6jm3Vp" target="_blank" rel="noopener">Discord</a>
     <a class="dl" href="#download">Download</a>
   </div>
@@ -109,10 +114,16 @@ address{font-style:normal;line-height:1.8}
     <p class="sub">Where PrimalCore is heading.</p>
     <div class="road">
       <div class="step live"><div class="date">Now</div><h3>Closed Alpha Applications<span class="pill">Open</span></h3><p>Applications are open on our Discord. Join the server and apply to get early access.</p></div>
-      <div class="step next"><div class="date">December 20, 2026 · 18:15 CET</div><h3>Closed Alpha</h3><p>Selected players get the first look at PrimalCore and help shape the game with their feedback.</p></div>
+      <div class="step next"><div class="date">December 20, 2026 · 22:15 CET</div><h3>Closed Alpha</h3><p>Selected players get the first look at PrimalCore and help shape the game with their feedback.</p></div>
       <div class="step next"><div class="date">January 5, 2027</div><h3>Closed Alpha Ends</h3><p>The Closed Alpha wraps up. Thank you to everyone who helped test and shape PrimalCore.</p></div>
       <div class="step next"><div class="date">January 15, 2027</div><h3>Open Beta</h3><p>The doors open for everyone. Download the game and jump in.</p></div>
     </div>
+  </section>
+
+  <section id="itch" class="itch">
+    <h2>Find us on itch.io</h2>
+    <p class="sub">Follow PrimalCore on itch.io to stay up to date.</p>
+    <iframe frameborder="0" src="https://itch.io/embed/5132304?bg_color=0c0707&amp;fg_color=d95e2c&amp;link_color=a21c1c&amp;border_color=e9814a" width="552" height="167" title="PRIMALCORE on itch.io"><a href="https://primalcore.itch.io/primalcore">PRIMALCORE by primalcore</a></iframe>
   </section>
 
   <div class="cta">
@@ -123,10 +134,10 @@ address{font-style:normal;line-height:1.8}
 </main>
 
 <main id="v-download" class="view">
-  <div class="lock" aria-hidden="true">🔒</div>
-  <p class="locked">Locked</p>
-  <p class="sub">The download unlocks when the Open Beta begins on January 15, 2027.</p>
-  <div class="cd-label">Open Beta begins in</div>
+  <p class="locked">Download</p>
+  <p class="sub">Get PrimalCore on itch.io. The Open Beta begins on January 15, 2027.</p>
+  <iframe class="itch-frame" frameborder="0" src="https://itch.io/embed/5132304?bg_color=0c0707&amp;fg_color=d95e2c&amp;link_color=a21c1c&amp;border_color=e9814a" width="552" height="167" title="PRIMALCORE on itch.io"><a href="https://primalcore.itch.io/primalcore">PRIMALCORE by primalcore</a></iframe>
+  <div class="cd-label" id="betaLabel">Open Beta begins in</div>
   <div class="cd" id="betaCd">
     <div><strong data-u="d">00</strong><small>Days</small></div>
     <div><strong data-u="h">00</strong><small>Hours</small></div>
@@ -174,7 +185,7 @@ address{font-style:normal;line-height:1.8}
     for(var k in v){el.querySelector('[data-u="'+k+'"]').textContent=pad(v[k]);}
     return true;
   }
-  var alphaT=Date.UTC(2026,11,20,17,15,0); /* 18:15 CET = 17:15 UTC */
+  var alphaT=Date.UTC(2026,11,20,21,15,0); /* 22:15 CET = 21:15 UTC */
   var betaT=new Date(2027,0,15,0,0,0).getTime();
   var aEl=document.getElementById('alphaCd'),bEl=document.getElementById('betaCd');
   function loop(){
@@ -183,8 +194,8 @@ address{font-style:normal;line-height:1.8}
       aEl.style.display='none';
     });
     tick(bEl,betaT,function(){
-      document.querySelector('#v-download .locked').textContent='Open Beta is live';
-      document.querySelector('#v-download .lock').textContent='🔓';
+      document.getElementById('betaLabel').textContent='The Open Beta is live';
+      bEl.style.display='none';
     });
   }
   loop();setInterval(loop,1000);
